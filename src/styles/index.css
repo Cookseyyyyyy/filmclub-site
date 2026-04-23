@@ -76,11 +76,24 @@ body {
 
   .reveal-btn {
     @apply inline-flex items-center gap-3 px-5 py-3 rounded-full border border-amber/60 text-amber bg-transparent
-           hover:bg-amber/10 transition-colors uppercase tracking-[0.2em] text-sm font-semibold;
+           hover:bg-amber/10 transition-colors uppercase tracking-[0.2em] text-sm font-semibold
+           disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .accent-bar {
     @apply inline-block h-px w-12 align-middle bg-amber/70 mr-3;
+  }
+
+  .warm-bg {
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(232, 200, 120, 0.07), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 90% 90%, rgba(255, 107, 91, 0.06), transparent 60%);
+  }
+
+  .spotlight {
+    text-shadow:
+      0 0 60px rgba(232, 200, 120, 0.35),
+      0 0 120px rgba(232, 200, 120, 0.18);
   }
 }
 

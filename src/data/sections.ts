@@ -1,5 +1,9 @@
 export type Reveal = { label?: string; value: string };
 
+export type FoleyPair = { object: string; emoji: string; sound: string };
+
+export type IdeaBank = { label: string; values: string[] };
+
 export type Section =
   | {
       id: string;
@@ -46,6 +50,7 @@ export type Section =
       lead?: string;
       answer: string;
       caption?: string;
+      comparison?: string;
     }
   | {
       id: string;
@@ -58,10 +63,18 @@ export type Section =
   | {
       id: string;
       number: number;
+      kind: 'roles';
+      eyebrow?: string;
+      title: string;
+      lead: string;
+    }
+  | {
+      id: string;
+      number: number;
       kind: 'idea';
       eyebrow?: string;
       title: string;
-      ingredients: { label: string; value: string }[];
+      banks: IdeaBank[];
       reveal: string;
     }
   | {
@@ -71,7 +84,7 @@ export type Section =
       eyebrow?: string;
       title: string;
       lead: string;
-      sounds: string[];
+      pairs: FoleyPair[];
     }
   | {
       id: string;
@@ -132,30 +145,22 @@ export const sections: Section[] = [
     eyebrow: 'Question 02',
     question: 'What are you actually good at?',
     chips: ['Maths', 'Art & Design', 'Acting', 'Writing', 'Building things', 'Music', 'Solving puzzles', 'Being organised'],
-    footer: 'Turn to your partner — what do they think you are skilled at? Every single skill above is used by somebody on a film set.',
-  },
-  {
-    id: 'video-chaos-kitchen',
-    number: 4,
-    kind: 'video',
-    eyebrow: 'Watch',
-    title: 'Chaos in the Kitchen',
-    src: '/media/chaos-kitchen.mp4',
-    credit: 'Property of Front Row TV Ltd © 2005. All rights reserved.',
+    footer: 'Pick the skills that sound like you. Every single one is used by somebody on a film set — see the matching jobs below.',
   },
   {
     id: 'how-many-people',
-    number: 5,
+    number: 4,
     kind: 'numberGuess',
     eyebrow: 'Question 03',
     question: 'How many people worked on Muppets Most Wanted?',
     lead: 'Estimate first. Bigger than you think? Smaller?',
     answer: '1,200',
     caption: 'One thousand two hundred people. From writers and stunt riggers to caterers and accountants.',
+    comparison: "That's roughly 40 classrooms of you — or about half your whole school filling up the cinema, twice over.",
   },
   {
     id: 'video-big-house',
-    number: 6,
+    number: 5,
     kind: 'video',
     eyebrow: 'Watch',
     title: 'Welcome to the Big House',
@@ -164,11 +169,19 @@ export const sections: Section[] = [
   },
   {
     id: 'stages',
-    number: 7,
+    number: 6,
     kind: 'stages',
     eyebrow: 'How it works',
     title: 'The five stages of making a film',
     lead: 'Every film moves through these stages. Click each one to see who turns up to work.',
+  },
+  {
+    id: 'roles',
+    number: 7,
+    kind: 'roles',
+    eyebrow: 'The good stuff',
+    title: "Jobs you've probably never heard of",
+    lead: 'Real jobs on real films. Tap a card to find out what they actually do.',
   },
   {
     id: 'idea',
@@ -176,11 +189,49 @@ export const sections: Section[] = [
     kind: 'idea',
     eyebrow: 'Question 04',
     title: 'It all starts with an idea',
-    ingredients: [
-      { label: 'Who?', value: 'A zombie' },
-      { label: 'Meets?', value: 'A donkey' },
-      { label: 'Where?', value: 'In a forest' },
-      { label: 'When?', value: 'On a sunny day' },
+    banks: [
+      {
+        label: 'Who?',
+        values: ['A zombie', 'A wizard', 'A detective', 'A dragon', 'A babysitter', 'A werewolf', 'A robot', 'A grumpy chef'],
+      },
+      {
+        label: 'Meets?',
+        values: [
+          'a donkey',
+          'a chicken',
+          'an alien',
+          'a superhero',
+          'a talking cat',
+          'a pirate',
+          'a ghost',
+          'a tiny dinosaur',
+        ],
+      },
+      {
+        label: 'Where?',
+        values: [
+          'in a forest',
+          'in a swimming pool',
+          'on the moon',
+          'in a haunted school',
+          'on a pirate ship',
+          'in a library',
+          'inside a video game',
+          'on a runaway train',
+        ],
+      },
+      {
+        label: 'When?',
+        values: [
+          'on a sunny day',
+          'at midnight',
+          'during a thunderstorm',
+          'on the last day of school',
+          'in the year 3024',
+          'on Christmas morning',
+          'on a school trip',
+        ],
+      },
     ],
     reveal: 'Would you laugh, or would you scream? Every great film begins with a "what if?".',
   },
@@ -194,17 +245,21 @@ export const sections: Section[] = [
     credit: 'Property of Third Man Films © 2014. All rights reserved.',
   },
   {
-    id: 'foley-jeans',
+    id: 'foley-grid',
     number: 10,
     kind: 'foley',
     eyebrow: 'Question 05',
-    title: 'Sounds you can make with… a pair of jeans',
-    lead: 'Foley artists recreate everyday sounds in the studio. What can a pair of denim jeans become?',
-    sounds: [
-      'Sails on a boat or ship',
-      'Washing flapping on a line',
-      'A flag in the wind',
-      'People running or walking',
+    title: 'Guess the sound from the everyday object',
+    lead: 'Foley artists make almost every sound in a film using bits and bobs from a shed. Tap each card to flip it and see what each object actually sounds like on screen.',
+    pairs: [
+      { object: 'A pair of jeans', emoji: '👖', sound: 'Sails on a boat / washing on a line / a flag in the wind' },
+      { object: 'Coconut shells', emoji: '🥥', sound: 'A horse galloping' },
+      { object: 'A stick of celery', emoji: '🥬', sound: 'Bones breaking (yikes)' },
+      { object: 'Cornflour in a leather pouch', emoji: '👞', sound: 'Footsteps crunching in fresh snow' },
+      { object: 'Cellophane wrappers', emoji: '🔥', sound: 'A roaring fire crackling' },
+      { object: 'A watermelon', emoji: '🍉', sound: 'A heavy punch landing (ouch)' },
+      { object: 'A pair of leather gloves', emoji: '🧤', sound: 'Bird wings flapping' },
+      { object: 'An umbrella, opened slowly', emoji: '☂️', sound: 'A bow being drawn / an arrow flying' },
     ],
   },
   {
@@ -281,19 +336,8 @@ export const sections: Section[] = [
     ],
   },
   {
-    id: 'copyright',
-    number: 16,
-    kind: 'discussion',
-    eyebrow: 'Question 06',
-    title: 'Copyright',
-    prompts: [
-      'How do you feel when you have spent a long time and lots of effort creating something?',
-      'How would you feel if somebody stole it and pretended it was theirs?',
-    ],
-  },
-  {
     id: 'closing',
-    number: 17,
+    number: 16,
     kind: 'closing',
     eyebrow: 'And finally',
     title: 'Zombie Fairy',

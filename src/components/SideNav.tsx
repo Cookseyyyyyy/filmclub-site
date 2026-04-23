@@ -7,6 +7,7 @@ function labelFor(s: Section): string {
     case 'title':
     case 'video':
     case 'stages':
+    case 'roles':
     case 'idea':
     case 'foley':
     case 'posters':

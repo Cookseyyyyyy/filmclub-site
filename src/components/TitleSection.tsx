@@ -20,7 +20,9 @@ export function TitleSection({ id, number, title, subtitle, tagline }: Props) {
         )}
         <h1 className="display text-cream text-7xl md:text-[10rem] leading-[0.9]">{title}</h1>
         {tagline && (
-          <p className="mt-8 text-cream/60 text-lg md:text-xl max-w-2xl mx-auto">{tagline}</p>
+          <p className="mt-8 text-cream/70 text-xl md:text-2xl max-w-2xl mx-auto leading-snug">
+            {tagline}
+          </p>
         )}
         <p className="mt-12 text-cream/40 text-xs uppercase tracking-[0.4em]">
           Scroll to begin · Click ✦ buttons to reveal

@@ -16,7 +16,7 @@ export function RevealSection({ id, number, eyebrow, question, lead, reveals, re
   return (
     <Section id={id} number={number} eyebrow={eyebrow}>
       <h2 className="display text-4xl md:text-6xl text-cream mb-6 max-w-4xl">{question}</h2>
-      {lead && <p className="text-cream/70 max-w-2xl mb-10 text-lg">{lead}</p>}
+      {lead && <p className="text-cream/70 max-w-2xl mb-10 text-lg md:text-xl">{lead}</p>}
 
       <Reveal label={revealLabel ?? 'Reveal'}>
         <ol className="space-y-3 max-w-2xl">

@@ -6,6 +6,7 @@ import { ChipsSection } from './components/ChipsSection';
 import { VideoSection } from './components/VideoSection';
 import { NumberGuessSection } from './components/NumberGuessSection';
 import { StagesStack } from './components/StagesStack';
+import { RolesSpotlight } from './components/RolesSpotlight';
 import { IdeaSection } from './components/IdeaSection';
 import { FoleySection } from './components/FoleySection';
 import { PosterRow } from './components/PosterRow';
@@ -73,11 +74,23 @@ function renderSection(s: SectionData) {
           lead={s.lead}
           answer={s.answer}
           caption={s.caption}
+          comparison={s.comparison}
         />
       );
     case 'stages':
       return (
         <StagesStack
+          key={s.id}
+          id={s.id}
+          number={s.number}
+          eyebrow={s.eyebrow}
+          title={s.title}
+          lead={s.lead}
+        />
+      );
+    case 'roles':
+      return (
+        <RolesSpotlight
           key={s.id}
           id={s.id}
           number={s.number}
@@ -94,7 +107,7 @@ function renderSection(s: SectionData) {
           number={s.number}
           eyebrow={s.eyebrow}
           title={s.title}
-          ingredients={s.ingredients}
+          banks={s.banks}
           reveal={s.reveal}
         />
       );
@@ -107,7 +120,7 @@ function renderSection(s: SectionData) {
           eyebrow={s.eyebrow}
           title={s.title}
           lead={s.lead}
-          sounds={s.sounds}
+          pairs={s.pairs}
         />
       );
     case 'posters':

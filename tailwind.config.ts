@@ -10,6 +10,8 @@ export default {
         amber: '#e8c878',
         amberDeep: '#c89a3c',
         rust: '#b3553b',
+        coral: '#ff6b5b',
+        teal: '#3fb6a8',
       },
       fontFamily: {
         display: ['"Bebas Neue"', 'Impact', 'sans-serif'],

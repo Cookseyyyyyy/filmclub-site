@@ -1,6 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { type ReactNode } from 'react';
 import clsx from 'clsx';
+import { sections } from '../data/sections';
+
+const TOTAL = sections.length;
 
 type Props = {
   id: string;
@@ -36,7 +39,7 @@ export function Section({ id, number, eyebrow, letterbox = true, children, class
             <span className="accent-bar" />
             {eyebrow}
             <span className="ml-3 text-cream/40 normal-case tracking-normal font-sans text-xs">
-              {String(number).padStart(2, '0')} / 17
+              {String(number).padStart(2, '0')} / {String(TOTAL).padStart(2, '0')}
             </span>
           </p>
         )}

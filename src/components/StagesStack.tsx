@@ -18,7 +18,7 @@ export function StagesStack({ id, number, eyebrow, title, lead }: Props) {
   return (
     <Section id={id} number={number} eyebrow={eyebrow}>
       <h2 className="display text-5xl md:text-7xl text-cream mb-6">{title}</h2>
-      <p className="text-cream/70 max-w-2xl mb-12 text-lg">{lead}</p>
+      <p className="text-cream/70 max-w-2xl mb-12 text-lg md:text-xl">{lead}</p>
 
       <ol className="space-y-3">
         {stages.map((s) => {
